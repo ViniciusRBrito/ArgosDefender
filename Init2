@@ -1,0 +1,137 @@
+import time
+
+print("------|Argos Defenders|------")
+print()
+
+nick = input("Digite seu nick: ")
+
+print(f"Seja bem-vindo {nick} ao mundo de Argos Defenders!")
+print()
+
+time.sleep(5)
+
+print("Aqui você escolhe sua classe e defende o Continente Argos")
+print("dos Darkness Invasors que querem dominar todas as cidades")
+print()
+
+time.sleep(5)
+
+print("Abaixo a nossa lista da classe que você poderá escolher:")
+print()
+
+time.sleep(3)
+
+#Classes
+classe = ["Espadachim", "Arqueiro", "Healer", "Tank"]
+dano = [100, 80, 20, 60]
+defesa = [0, 0, 0, 500]
+hp = [1000, 800, 700, 1300]
+descricao = ["Descrição: Classe focada em dano de curta distância, pouca defesa e vida.", 
+             "Descrição: Classe focada em dano á maiores distâncias, pouca defesa e vida.", 
+             "Descrição: Pouco ataque, pouca vida e defesa, mas cura a si mesmo e o time.", 
+             "Descrição: Pouco ataque, mas com muita defesa e muita vida, usado na linha de frente."]
+
+for character, damage, defense, life, description in zip(classe, dano, defesa, hp, descricao):
+    print(character)
+    print("Ataque: ", damage)
+    print("Defesa: ", defense)
+    print("Vida: ", life)
+    print(description)
+    print()
+    time.sleep(5)
+
+nomeClasse = [str(input("Digite o nome da sua classe: ")), 0, 0, 0]
+
+
+match(nomeClasse[0]):
+    case "Espadachim":
+        print(f"{nick} você escolheu ", classe[0])
+        nomeClasse[1] = dano[0]
+        nomeClasse[2] = defesa[0]
+        nomeClasse[3] = hp[0]
+    case "Arqueiro":
+        print(f"{nick} você escolheu ", classe[1])
+        nomeClasse[1] = dano[1]
+        nomeClasse[2] = defesa[1]
+        nomeClasse[3] = hp[1]
+    case "Healer":
+        print(f"{nick} você escolheu ", classe[2])
+        nomeClasse[1] = dano[2]
+        nomeClasse[2] = defesa[2]
+        nomeClasse[3] = hp[2]
+    case "Tank":
+        print(f"{nick} você escolheu ", classe[3])
+        nomeClasse[1] = dano[3]
+        nomeClasse[2] = defesa[3]
+        nomeClasse[3] = hp[3]
+
+print()
+time.sleep(5)
+
+#Inimigos
+
+iniClasse = ["Dark Skeleton", "Shadow Soldier", "Darkness Lord", "Dark King"]
+iniDano = [20, 80, 150, 250]
+iniDefesa = [0, 100, 200, 500]
+iniHp = [500, 800, 1000, 1500]
+
+
+print("Seu primeiro inimigo é:", iniClasse[0])
+print()
+time.sleep(2)
+
+print("Ele tem ", iniDano[0], "de Dano.")
+print(iniDefesa[0], "de Defesa.")
+print(iniHp[0], "de HP.")
+print()
+time.sleep(5)
+
+ready = str(input("Você está pronto para a batalha?(s/n)"))
+
+if(ready == "s" or ready == "S"):
+    print("Vamos começar!")
+    print()
+    time.sleep(3)
+
+    print("Você começa atacando.")
+    print()
+    time.sleep(3)
+
+    novoHp = nomeClasse[2] + nomeClasse[3]
+    iniNovoHp = iniHp[0] + iniDefesa[0]
+
+    while iniDefesa[0] > 0 or novoHp > 0:
+        print(f"Sua vez {nick}!")
+        time.sleep(3)
+
+
+        iniNovoHp = iniNovoHp[0] - nomeClasse[1]
+        print(nomeClasse[0], "tirou: ", nomeClasse[1], "de HP de", iniClasse[0])
+        print(iniClasse[0], "ficou com: ", iniNovoHp)
+        print()
+        time.sleep(5)
+
+        print("Agora é a vez de ", iniClasse[0],"!")
+        print()
+        time.sleep(3)
+
+        novoHp = novoHp[0] - iniDano[0]
+        print(iniClasse[0], "tirou: ", iniDano[0], "de HP de", nomeClasse[0])
+        print(nomeClasse[0], "ficou com: ", novoHp)
+        print()
+        time.sleep(5)
+
+    if(iniNovoHp <= 0):
+        print(f"{nick} você derrotou ", iniClasse[0], " e salvou o Continente Argos!")
+        time.sleep(3)
+    elif (novoHp <= 0):
+        print(f"{nick} você foi derrotado!")
+        print("Treine mais e tente novamente guerreiro!")
+        time.sleep(3)
+
+
+else:
+    print("Você ainda é um pobre aldeão, volte para o vilarejo e treine mais!")
+    time.sleep(3)
+    
+
